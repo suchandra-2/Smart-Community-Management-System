@@ -1,0 +1,206 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Payment Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #14532d;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .qr-section {
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .qr-image {
+            display: block;
+            width: 240px;
+            max-width: 100%;
+            height: auto;
+            margin: 15px auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .notice {
+            background: #fff7ed;
+            color: #9a3412;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #86efac;
+            border-color: #15803d;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #15803d;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #166534;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #166534;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Society Payment Portal</h1>
+        <p class="subtitle">
+            Smart Community Collection &amp; Management System
+        </p>
+
+        <section class="qr-section">
+            <h2>Pay Using UPI</h2>
+            <p>Scan this QR code using your UPI payment application.</p>
+
+            <img
+                src="{% static 'collection/society_qr.jpg' %}"
+                alt="Society UPI payment QR code"
+                class="qr-image"
+            >
+
+            <p><strong>Important:</strong> Check the recipient name and UPI ID in your payment app before paying.</p>
+        </section>
+
+        <div class="notice">
+            After making your payment, enter the transaction reference below.
+            The committee must verify the payment before marking it as paid.
+            Submitting this form does not confirm that money has been received.
+        </div>
+
+        <form method="POST" action="{% url 'submit_payment' %}">
+            {% csrf_token %}
+
+            <label for="name">Resident Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="flat_number">Flat Number</label>
+            <input
+                type="text"
+                id="flat_number"
+                name="flat_number"
+                placeholder="Example: A-101"
+                required
+            >
+
+            <label for="amount">Payment Amount (₹)</label>
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="1"
+                step="0.01"
+                placeholder="Enter any amount"
+                required
+            >
+
+            <label for="transaction_id">UPI Transaction Reference / UTR</label>
+            <input
+                type="text"
+                id="transaction_id"
+                name="transaction_id"
+                placeholder="Enter your transaction reference"
+                required
+            >
+
+            <label for="payment_date">Payment Date</label>
+            <input
+                type="date"
+                id="payment_date"
+                name="payment_date"
+                required
+            >
+
+            <button type="submit">Submit Payment Details</button>
+        </form>
+
+        <a href="/" class="back-link">Back to Home</a>
+    </main>
+</body>
+</html>

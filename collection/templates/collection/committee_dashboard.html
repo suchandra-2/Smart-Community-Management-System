@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Committee Dashboard | Smart Committee</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #263238;
+        }
+
+        nav {
+            background: #173b70;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 16px;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #173b70;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #687786;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #2463a6;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .card .amount {
+            font-size: 26px;
+            font-weight: bold;
+            color: #173b70;
+            overflow-wrap: anywhere;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #7b8794;
+            margin-top: 8px;
+        }
+
+        .section {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .section h2 {
+            color: #173b70;
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf3;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f1f5fa;
+            color: #334155;
+            white-space: nowrap;
+        }
+
+        tr:hover td {
+            background: #fafcff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .partial {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .pending {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .receipt-link {
+            color: #1d5fa7;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .receipt-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty {
+            text-align: center;
+            color: #718096;
+            padding: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .container {
+                width: 95%;
+                margin-top: 20px;
+            }
+
+            .section {
+                padding: 16px;
+            }
+
+            .card .amount {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Smart Committee</h2>
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'payment_page' %}">Payment Portal</a>
+        <a href="{% url 'committee_dashboard' %}">Committee Dashboard</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>SMART COMMITTEE DASHBOARD</h1>
+        <p>Housing Society Collection &amp; Management System</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Members</h3>
+            <div class="amount">{{ total_members }}</div>
+            <p>Registered society members</p>
+        </div>
+
+        <div class="card">
+            <h3>Paid Members</h3>
+            <div class="amount">{{ paid_members }}</div>
+            <p>Members whose dues are fully paid</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Members</h3>
+            <div class="amount">{{ pending_members }}</div>
+            <p>Members with outstanding dues</p>
+        </div>
+
+        <div class="card">
+            <h3>Expected Collection</h3>
+            <div class="amount">₹{{ expected_collection|floatformat:2 }}</div>
+            <p>Total expected from registered members</p>
+        </div>
+
+        <div class="card">
+            <h3>Collected Amount</h3>
+            <div class="amount">₹{{ collected_amount|floatformat:2 }}</div>
+            <p>Total verified payments, including outside contributions</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Amount</h3>
+            <div class="amount">₹{{ pending_amount|floatformat:2 }}</div>
+            <p>Outstanding registered-member dues</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <div class="amount">₹{{ total_expenses|floatformat:2 }}</div>
+            <p>Recorded society expenses</p>
+        </div>
+
+        <div class="card">
+            <h3>Remaining Balance</h3>
+            <div class="amount">₹{{ remaining_balance|floatformat:2 }}</div>
+            <p>Verified collections minus expenses</p>
+        </div>
+
+    </div>
+
+    <section class="section">
+        <h2>Payment Records</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Payer Name</th>
+                        <th>Flat Number</th>
+                        <th>Amount</th>
+                        <th>Transaction ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>
+                            {% if payment.payer_name %}
+                                {{ payment.payer_name }}
+                            {% elif payment.member %}
+                                {{ payment.member.name }}
+                            {% else %}
+                                Unknown payer
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if payment.flat_number %}
+                                {{ payment.flat_number }}
+                            {% elif payment.member %}
+                                {{ payment.member.flat_number }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>₹{{ payment.amount|floatformat:2 }}</td>
+
+                        <td>{{ payment.transaction_id }}</td>
+
+                        <td>{{ payment.payment_date|date:"M d, Y" }}</td>
+
+                        <td>
+                            {% if payment.status == "PAID" %}
+                                <span class="status paid">PAID</span>
+                            {% elif payment.status == "PARTIAL" %}
+                                <span class="status partial">PARTIAL</span>
+                            {% else %}
+                                <span class="status pending">
+                                    {{ payment.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if payment.status == "PAID" %}
+                                {% if payment.receipt %}
+                                    <a class="receipt-link"
+                                       href="{% url 'receipt_page' payment.receipt.id %}">
+                                        View Receipt
+                                    </a>
+                                {% else %}
+                                    Awaiting receipt
+                                {% endif %}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No payment records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Recent Expenses</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Expense</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for expense in expenses %}
+                    <tr>
+                        <td>{{ expense.expense_name }}</td>
+                        <td>₹{{ expense.amount|floatformat:2 }}</td>
+                        <td>{{ expense.expense_date|date:"M d, Y" }}</td>
+                        <td>{{ expense.description|default:"—" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No expenses recorded yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Smart Committee Collection &amp; Management System<br>
+    Housing Society Digital Management Portal
+</footer>
+
+</body>
+</html>

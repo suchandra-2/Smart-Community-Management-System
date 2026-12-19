@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Submitted | Smart Community</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1f2937;
+        }
+
+        .card {
+            max-width: 560px;
+            margin: 45px auto;
+            padding: 32px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(0,0,0,.08);
+        }
+
+        .icon {
+            font-size: 48px;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #166534;
+            font-size: 26px;
+        }
+
+        .notice {
+            padding: 14px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .details {
+            margin-top: 22px;
+        }
+
+        .details p {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: #92400e;
+            font-weight: bold;
+        }
+
+        .button {
+            display: block;
+            margin-top: 24px;
+            padding: 13px;
+            text-align: center;
+            background: #166534;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .small {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="icon">✓</div>
+
+        <h1>Payment Details Submitted</h1>
+
+        <p class="notice">
+            Your payment details have been recorded. The committee must
+            verify the transaction against the actual bank or UPI record
+            before it can be marked as paid.
+        </p>
+
+        <div class="details">
+            <p><strong>Name:</strong> {{ payer_name }}</p>
+            <p><strong>Flat Number:</strong>
+                {{ flat_number|default:"Not provided" }}
+            </p>
+            <p><strong>Amount:</strong> ₹{{ amount|floatformat:2 }}</p>
+            <p><strong>Transaction Reference:</strong>
+                {{ transaction_id }}
+            </p>
+            <p><strong>Payment Date:</strong> {{ payment.payment_date }}</p>
+            <p><strong>Status:</strong>
+                <span class="status">{{ payment.status }}</span>
+            </p>
+        </div>
+
+        <p class="small">
+            Keep your UPI confirmation and transaction reference until
+            verification is complete. This page is not proof that the
+            money has been received by the society.
+        </p>
+
+        <a class="button" href="/payment/">Return to Payment Page</a>
+    </main>
+</body>
+</html>

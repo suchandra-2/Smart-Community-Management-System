@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Receipt</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 50px auto;
+        }
+
+        .receipt {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1f3c88;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #1f3c88;
+            margin: 0;
+        }
+
+        .header p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .success {
+            text-align: center;
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            font-weight: bold;
+        }
+
+        .amount {
+            color: #1f3c88;
+            font-size: 22px;
+        }
+
+        .paid {
+            color: green;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .print-button {
+            display: block;
+            width: 200px;
+            margin: 25px auto 0;
+            padding: 12px;
+            background: #1f3c88;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .print-button:hover {
+            background: #162d66;
+        }
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            .container {
+                margin: 0 auto;
+            }
+
+            .receipt {
+                box-shadow: none;
+            }
+
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="receipt">
+
+        <div class="header">
+
+            <h1>PAYMENT RECEIPT</h1>
+
+            <p>
+                Smart Committee Collection & Management System
+            </p>
+
+            <p>
+                Housing Society
+            </p>
+
+        </div>
+
+
+        <div class="success">
+            ✓ Payment Verified Successfully
+        </div>
+
+
+        <div class="details">
+
+            <div class="row">
+
+                <span class="label">
+                    Receipt Number
+                </span>
+
+                <span class="value">
+                    {{ receipt.receipt_number }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Resident Name
+                </span>
+
+                <span class="value">
+                    {{ receipt.payment.member.name }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Flat Number
+                </span>
+
+                <span class="value">
+                    {{ receipt.payment.member.flat_number }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Amount Paid
+                </span>
+
+                <span class="value amount">
+                    ₹{{ receipt.payment.amount }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Payment Method
+                </span>
+
+                <span class="value">
+                    {{ receipt.payment.payment_method }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Transaction ID
+                </span>
+
+                <span class="value">
+                    {{ receipt.payment.transaction_id }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Payment Date
+                </span>
+
+                <span class="value">
+                    {{ receipt.payment.payment_date }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Payment Status
+                </span>
+
+                <span class="value paid">
+                    {{ receipt.payment.status }}
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+                <span class="label">
+                    Receipt Generated
+                </span>
+
+                <span class="value">
+                    {{ receipt.generated_date }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+
+            <p>
+                This receipt confirms that the above payment
+                has been verified by the society committee.
+            </p>
+
+            <p>
+                Thank you for your contribution.
+            </p>
+
+        </div>
+
+
+        <button
+            class="print-button"
+            onclick="window.print()"
+        >
+            PRINT RECEIPT
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
