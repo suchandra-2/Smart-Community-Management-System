@@ -97,3 +97,22 @@ Currently under development.
 **Suchandra**
 
 GitHub: https://github.com/suchandra-2
+## Project Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Payment Portal
+![Payment Portal](screenshots/payment-top.png)
+
+![Payment Form](screenshots/payment-form.png)
+
+### Committee Dashboard
+![Committee Dashboard](screenshots/dashboard.png)
+
+![Dashboard Details](screenshots/dashboard-details.png)
+
+### Payment Receipt
+![Payment Receipt](screenshots/receipt-1.png)
+
+![Payment Receipt Details](screenshots/receipt-2.png)
