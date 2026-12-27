@@ -2,14 +2,13 @@
 from decimal import Decimal, InvalidOperation
 from datetime import date
 
-import numpy as np
-
 from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Sum
 
 from .models import Member, Payment, Receipt, Expense
-from ai.collection_prediction import model
+from ai.collection_prediction import predict_next_month
 
 
 # ============================================================
@@ -92,9 +91,7 @@ def home(request):
 
     remaining_balance = collected_amount - total_expenses
 
-    prediction = model.predict(
-        np.array([[6]])
-    )[0]
+    prediction = predict_next_month()
 
     return render(
         request,
@@ -110,7 +107,7 @@ def home(request):
             "pending_amount": summary["pending_amount"],
             "total_expenses": total_expenses,
             "remaining_balance": remaining_balance,
-            "prediction": round(float(prediction), 2),
+            "prediction": prediction,
         }
     )
 
@@ -243,8 +240,6 @@ def submit_payment(request):
         if matching_members.count() == 1:
             member = matching_members.first()
 
-    # Every submitted payment starts as PENDING.
-    # Committee verification is required before marking it PAID.
     payment = Payment.objects.create(
         member=member,
         payer_name=payer_name,
@@ -291,9 +286,10 @@ def receipt_page(request, receipt_id):
 
 
 # ============================================================
-# COMMITTEE DASHBOARD
+# COMMITTEE DASHBOARD — STAFF LOGIN REQUIRED
 # ============================================================
 
+@staff_member_required(login_url="/admin/login/")
 def committee_dashboard(request):
     members = list(Member.objects.all().order_by("id"))
 
@@ -318,6 +314,8 @@ def committee_dashboard(request):
 
     remaining_balance = collected_amount - total_expenses
 
+    prediction = predict_next_month()
+
     return render(
         request,
         "collection/committee_dashboard.html",
@@ -334,5 +332,6 @@ def committee_dashboard(request):
             "pending_amount": summary["pending_amount"],
             "total_expenses": total_expenses,
             "remaining_balance": remaining_balance,
+            "prediction": prediction,
         }
     )

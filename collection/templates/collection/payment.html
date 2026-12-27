@@ -1,4 +1,4 @@
-
+```html
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -124,14 +124,20 @@
 
 <body>
     <main class="container">
+
         <h1>Society Payment Portal</h1>
+
         <p class="subtitle">
             Smart Community Collection &amp; Management System
         </p>
 
         <section class="qr-section">
+
             <h2>Pay Using UPI</h2>
-            <p>Scan this QR code using your UPI payment application.</p>
+
+            <p>
+                Scan this QR code using your UPI payment application.
+            </p>
 
             <img
                 src="{% static 'collection/society_qr.jpg' %}"
@@ -139,7 +145,11 @@
                 class="qr-image"
             >
 
-            <p><strong>Important:</strong> Check the recipient name and UPI ID in your payment app before paying.</p>
+            <p>
+                <strong>Important:</strong>
+                Check the recipient name and UPI ID in your payment app before paying.
+            </p>
+
         </section>
 
         <div class="notice">
@@ -149,18 +159,21 @@
         </div>
 
         <form method="POST" action="{% url 'submit_payment' %}">
+
             {% csrf_token %}
 
             <label for="name">Resident Name</label>
+
             <input
                 type="text"
                 id="name"
-                name="name"
+                name="payer_name"
                 placeholder="Enter your full name"
                 required
             >
 
             <label for="flat_number">Flat Number</label>
+
             <input
                 type="text"
                 id="flat_number"
@@ -170,6 +183,7 @@
             >
 
             <label for="amount">Payment Amount (₹)</label>
+
             <input
                 type="number"
                 id="amount"
@@ -180,7 +194,10 @@
                 required
             >
 
-            <label for="transaction_id">UPI Transaction Reference / UTR</label>
+            <label for="transaction_id">
+                UPI Transaction Reference / UTR
+            </label>
+
             <input
                 type="text"
                 id="transaction_id"
@@ -190,6 +207,7 @@
             >
 
             <label for="payment_date">Payment Date</label>
+
             <input
                 type="date"
                 id="payment_date"
@@ -197,10 +215,15 @@
                 required
             >
 
-            <button type="submit">Submit Payment Details</button>
+            <button type="submit">
+                Submit Payment Details
+            </button>
+
         </form>
 
         <a href="/" class="back-link">Back to Home</a>
+
     </main>
 </body>
 </html>
+```

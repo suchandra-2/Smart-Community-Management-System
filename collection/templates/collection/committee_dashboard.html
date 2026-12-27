@@ -94,6 +94,10 @@
             margin-top: 8px;
         }
 
+        .ai-card {
+            border-top-color: #16836b;
+        }
+
         .section {
             background: white;
             padding: 24px;
@@ -278,6 +282,13 @@
             <p>Verified collections minus expenses</p>
         </div>
 
+        <div class="card ai-card">
+            <h3>AI Collection Prediction</h3>
+            <div class="amount">₹{{ prediction|floatformat:2 }}</div>
+            <p>Predicted collection for next month</p>
+            <p><strong>Model:</strong> Linear Regression</p>
+        </div>
+
     </div>
 
     <section class="section">
@@ -321,9 +332,7 @@
                         </td>
 
                         <td>₹{{ payment.amount|floatformat:2 }}</td>
-
                         <td>{{ payment.transaction_id }}</td>
-
                         <td>{{ payment.payment_date|date:"M d, Y" }}</td>
 
                         <td>
@@ -332,9 +341,7 @@
                             {% elif payment.status == "PARTIAL" %}
                                 <span class="status partial">PARTIAL</span>
                             {% else %}
-                                <span class="status pending">
-                                    {{ payment.status }}
-                                </span>
+                                <span class="status pending">{{ payment.status }}</span>
                             {% endif %}
                         </td>
 

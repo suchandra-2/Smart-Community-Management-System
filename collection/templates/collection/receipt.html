@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -62,6 +63,7 @@
         .row {
             display: flex;
             justify-content: space-between;
+            gap: 15px;
             padding: 12px 0;
             border-bottom: 1px solid #ddd;
         }
@@ -77,6 +79,8 @@
 
         .value {
             font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
         }
 
         .amount {
@@ -113,7 +117,6 @@
         }
 
         @media print {
-
             body {
                 background: white;
             }
@@ -140,7 +143,6 @@
     <div class="receipt">
 
         <div class="header">
-
             <h1>PAYMENT RECEIPT</h1>
 
             <p>
@@ -150,135 +152,88 @@
             <p>
                 Housing Society
             </p>
-
         </div>
-
 
         <div class="success">
             ✓ Payment Verified Successfully
         </div>
 
-
         <div class="details">
 
             <div class="row">
-
-                <span class="label">
-                    Receipt Number
-                </span>
-
+                <span class="label">Receipt Number</span>
                 <span class="value">
                     {{ receipt.receipt_number }}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Resident Name
-                </span>
-
+                <span class="label">Resident Name</span>
                 <span class="value">
-                    {{ receipt.payment.member.name }}
+                    {% if receipt.payment.member %}
+                        {{ receipt.payment.member.name }}
+                    {% else %}
+                        {{ receipt.payment.payer_name }}
+                    {% endif %}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Flat Number
-                </span>
-
+                <span class="label">Flat Number</span>
                 <span class="value">
-                    {{ receipt.payment.member.flat_number }}
+                    {% if receipt.payment.member %}
+                        {{ receipt.payment.member.flat_number }}
+                    {% elif receipt.payment.flat_number %}
+                        {{ receipt.payment.flat_number }}
+                    {% else %}
+                        Not provided
+                    {% endif %}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Amount Paid
-                </span>
-
+                <span class="label">Amount Paid</span>
                 <span class="value amount">
                     ₹{{ receipt.payment.amount }}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Payment Method
-                </span>
-
+                <span class="label">Payment Method</span>
                 <span class="value">
                     {{ receipt.payment.payment_method }}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Transaction ID
-                </span>
-
+                <span class="label">Transaction ID</span>
                 <span class="value">
                     {{ receipt.payment.transaction_id }}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Payment Date
-                </span>
-
+                <span class="label">Payment Date</span>
                 <span class="value">
                     {{ receipt.payment.payment_date }}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Payment Status
-                </span>
-
+                <span class="label">Payment Status</span>
                 <span class="value paid">
                     {{ receipt.payment.status }}
                 </span>
-
             </div>
 
-
             <div class="row">
-
-                <span class="label">
-                    Receipt Generated
-                </span>
-
+                <span class="label">Receipt Generated</span>
                 <span class="value">
                     {{ receipt.generated_date }}
                 </span>
-
             </div>
 
         </div>
-
 
         <div class="footer">
 
@@ -293,7 +248,6 @@
 
         </div>
 
-
         <button
             class="print-button"
             onclick="window.print()"
@@ -306,5 +260,5 @@
 </div>
 
 </body>
-
 </html>
+```

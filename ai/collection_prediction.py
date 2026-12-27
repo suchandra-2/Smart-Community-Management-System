@@ -1,27 +1,10 @@
-from sklearn.linear_model import LinearRegression
+
 import numpy as np
-
-
-# ============================================================
-# SMART COMMITTEE COLLECTION PREDICTION MODEL
-# ============================================================
+from sklearn.linear_model import LinearRegression
 
 
 # Historical monthly collection data
-# Month 1 = ₹500
-# Month 2 = ₹1200
-# Month 3 = ₹1800
-# Month 4 = ₹2600
-# Month 5 = ₹3500
-
-months = np.array([
-    [1],
-    [2],
-    [3],
-    [4],
-    [5]
-])
-
+months = np.array([[1], [2], [3], [4], [5]])
 
 collected_amount = np.array([
     500,
@@ -32,85 +15,33 @@ collected_amount = np.array([
 ])
 
 
-# ============================================================
-# CREATE MACHINE LEARNING MODEL
-# ============================================================
-
+# Train Linear Regression model
 model = LinearRegression()
+model.fit(months, collected_amount)
 
 
-# ============================================================
-# TRAIN THE MODEL
-# ============================================================
+def predict_next_month():
+    """Predict collection for the next month."""
 
-model.fit(
-    months,
-    collected_amount
-)
+    next_month = np.array([[6]])
+    prediction = model.predict(next_month)
 
-
-# ============================================================
-# PREDICT NEXT MONTH
-# ============================================================
-
-next_month = np.array([
-    [6]
-])
+    return round(float(prediction[0]), 2)
 
 
-prediction = model.predict(
-    next_month
-)
+if __name__ == "__main__":
+    print("SMART COMMITTEE COLLECTION PREDICTION")
+    print("--------------------------------------")
 
+    for month, amount in zip(
+        months.flatten(),
+        collected_amount
+    ):
+        print(f"Month {month}: ₹{amount}")
 
-# ============================================================
-# DISPLAY RESULT
-# ============================================================
+    print(
+        f"\nPredicted collection for Month 6: "
+        f"₹{predict_next_month():,.2f}"
+    )
 
-print()
-print("==============================================")
-print(" SMART COMMITTEE COLLECTION PREDICTION")
-print("==============================================")
-
-print()
-
-print(
-    "Historical collections:"
-)
-
-print(
-    "Month 1 : ₹500"
-)
-
-print(
-    "Month 2 : ₹1200"
-)
-
-print(
-    "Month 3 : ₹1800"
-)
-
-print(
-    "Month 4 : ₹2600"
-)
-
-print(
-    "Month 5 : ₹3500"
-)
-
-print()
-
-print(
-    "Predicted collection for Month 6: ₹",
-    round(prediction[0], 2)
-)
-
-print()
-
-print(
-    "AI model: Linear Regression"
-)
-
-print(
-    "=============================================="
-)
+    print("AI Model: Linear Regression")
